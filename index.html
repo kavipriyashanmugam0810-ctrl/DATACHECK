@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DATACHECK — Data Validation</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- SheetJS runs in the browser to read .xlsx files. -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="logo">D</span><span>DATA<span class="blue">CHECK</span><small>DATA QUALITY WORKSPACE</small></span></a>
+    <p class="side-label">WORKSPACE</p>
+    <a class="nav active" href="#dashboard">▦ &nbsp; Overview</a>
+    <a class="nav" href="#upload">↥ &nbsp; Validate a file</a>
+    <div class="privacy"><b>✓ Private by design</b><p>Your file is checked inside your browser. It is not uploaded to a DATACHECK server.</p></div>
+  </aside>
+
+  <main>
+    <header><div><small>DATA OPERATIONS</small><b>Data quality workspace</b></div><span>● System ready</span></header>
+    <section class="wrap" id="dashboard">
+      <div class="intro"><div><div class="eyebrow"><span></span> DATA QUALITY CONTROL CENTER</div><h1>Make every record<br><em>count.</em></h1><p>Inspect, validate and improve the quality of your operational data.</p></div><div class="intro-side"><span class="chip">SUPPORTED FILES</span><b>CSV <i>·</i> XLSX</b><small>Up to 20 MB per file</small></div></div>
+      <div class="welcome"><b>Welcome to DATACHECK</b><p>Choose an Excel or CSV file to check duplicates, missing values and common data formats.</p></div>
+
+      <section class="card" id="upload">
+        <div class="section-title"><div><span class="section-kicker">VALIDATION WORKFLOW / 01</span><h2>Bring your data into focus</h2><p>Select a source file and define any columns that must contain unique values.</p></div><span class="step-number">01 <i>/</i> 03</span></div>
+        <label class="drop" id="drop">
+          <input id="file" type="file" accept=".csv,.xlsx">
+          <span class="upload-icon">↥</span><b>Drop your file here, or <u>browse</u></b>
+          <small>Supported formats: .CSV and .XLSX · Maximum 20 MB</small>
+          <span id="file-name"></span>
+        </label>
+        <label class="field-label" for="unique-cols">Duplicate value checks <small>(optional)</small></label>
+        <input id="unique-cols" class="text-input" placeholder="Exact column names, separated by commas (e.g. Email, Employee ID)">
+        <p class="hint">Whole-row duplicate checks run automatically.</p>
+        <div class="actions"><span>✓ Your file stays in this browser.</span><button id="run">Run validation →</button></div>
+        <p id="message" role="status"></p>
+      </section>
+
+      <section class="metrics" id="metrics" hidden>
+        <div class="metric"><small>RECORDS CHECKED</small><strong id="records">0</strong></div>
+        <div class="metric"><small>DUPLICATE ROWS / VALUES</small><strong id="duplicates">0</strong></div>
+        <div class="metric"><small>MISSING VALUES</small><strong id="missing">0</strong></div>
+        <div class="metric"><small>INVALID FORMATS</small><strong id="invalid">0</strong></div>
+      </section>
+
+      <section class="card results" id="results" hidden>
+        <div class="section-title"><div><h2>Detailed findings</h2><p id="issue-count">0 issues found</p></div><div class="downloads"><button id="csv-report" class="secondary">Download CSV</button><button id="excel-report" class="secondary">Download Excel</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>ROW</th><th>COLUMN</th><th>ISSUE</th><th>VALUE</th><th>DETAIL</th></tr></thead><tbody id="issue-rows"></tbody></table></div>
+        <div id="no-issues" hidden class="empty">✓ No issues detected. Your file passed the configured checks.</div>
+        <div class="explain"><b>Data quality guidance</b><p id="guidance">Run a validation to see suggested next steps.</p></div>
+      </section>
+      <footer>DATACHECK · Browser-based data validation</footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
