@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="DATACHECK browser-based data quality validation workspace">
+  <title>DATACHECK — Data Quality Workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#dashboard"><span class="logo">DC</span><span>DATACHECK<small>DATA QUALITY WORKSPACE</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="active" href="#dashboard">Overview</a><a href="#upload">Validate data</a><a href="#results">Reports</a></nav>
+    <div class="header-actions"><span class="system-status"><i></i> BROWSER-BASED</span><button class="theme-toggle" id="theme-toggle" type="button"><span id="theme-icon">☾</span><span id="theme-label">Dark mode</span></button></div>
+  </header>
+  <main class="wrap" id="dashboard">
+    <section class="intro"><div><div class="eyebrow"><span></span> DATA QUALITY CONTROL CENTER</div><h1>Make every record<br><em>count.</em></h1><p>Inspect, validate and improve the quality of your operational data.</p></div><div class="intro-side"><span class="chip">SUPPORTED FILES</span><b>CSV <i>·</i> XLSX</b><small>Maximum file size: 20 MB</small></div></section>
+    <div class="welcome"><span class="welcome-mark">✓</span><div><b>Welcome to DATACHECK</b><p>Review missing values, repeated records and common data-format issues in one workspace.</p></div><span class="welcome-tag">PRIVATE BY DESIGN</span></div>
+    <section class="card" id="upload">
+      <div class="section-title"><div><span class="section-kicker">VALIDATION WORKFLOW / 01</span><h2>Bring your data into focus</h2><p>Upload a CSV or Excel workbook, choose a worksheet and configure your checks.</p></div><span class="step-number">01 <i>/</i> 03</span></div>
+      <label class="drop" id="drop" for="file"><input id="file" type="file" accept=".csv,.xlsx"><span class="upload-icon">↥</span><b>Drop your file here, or <u>browse</u></b><small>CSV or XLSX · Maximum 20 MB</small><span id="file-name" aria-live="polite"></span></label>
+      <div class="config-grid"><div><label class="field-label" for="sheet-select">Worksheet</label><select id="sheet-select" class="text-input" disabled><option>Upload an Excel file to choose a sheet</option></select></div><div><label class="field-label" for="unique-cols">Unique-value columns <small>(optional)</small></label><input id="unique-cols" class="text-input" placeholder="e.g. Email, Employee ID"><p class="hint">Use exact column names separated by commas.</p></div></div>
+      <div class="checks"><b>Automatic checks</b><span>✓ Empty cells</span><span>✓ Duplicate rows</span><span>✓ Email format</span><span>✓ Phone format</span><span>✓ Date format</span></div>
+      <div class="actions"><span>✓ Files are processed locally in your browser.</span><button id="run" type="button">Run validation →</button></div><p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card preview-card" id="preview-card" hidden><div class="section-title"><div><span class="section-kicker">SOURCE DATA / PREVIEW</span><h2>Data preview</h2><p id="preview-summary">Preview of the selected worksheet.</p></div></div><div class="table-wrap"><table><thead id="preview-head"></thead><tbody id="preview-body"></tbody></table></div><p class="hint">Showing up to 10 records. Validation runs against the full selected data.</p></section>
+    <section class="metrics" id="metrics" hidden><div class="metric"><small>RECORDS CHECKED</small><strong id="records">0</strong></div><div class="metric"><small>DUPLICATE FINDINGS</small><strong id="duplicates">0</strong></div><div class="metric"><small>MISSING VALUES</small><strong id="missing">0</strong></div><div class="metric"><small>INVALID FORMATS</small><strong id="invalid">0</strong></div></section>
+    <section class="card results" id="results" hidden><div class="section-title"><div><span class="section-kicker">VALIDATION OUTPUT / 03</span><h2>Detailed findings</h2><p id="issue-count">0 issues found</p></div><div class="downloads"><button id="csv-report" class="secondary" type="button">Download CSV</button><button id="excel-report" class="secondary" type="button">Download Excel</button></div></div><div class="table-wrap"><table><thead><tr><th>ROW</th><th>COLUMN</th><th>ISSUE</th><th>VALUE</th><th>DETAIL</th></tr></thead><tbody id="issue-rows"></tbody></table></div><div id="no-issues" hidden class="empty">✓ No issues detected. Your file passed the configured checks.</div><p id="truncated-note" class="hint" hidden></p><div class="explain"><b>Data quality guidance</b><p id="guidance">Run a validation to see suggested next steps.</p></div></section>
+    <footer><span>DATACHECK</span><span>Browser-based data validation · Files stay on your device</span></footer>
+  </main>
+</body></html>
